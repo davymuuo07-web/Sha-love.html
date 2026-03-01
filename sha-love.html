@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Reasons I Like You, Sharon 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        #counter {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: gray;
+        }
+
+        #reason {
+            margin: 20px 0;
+            font-size: 18px;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        #mainBtn {
+            background: #ff4e88;
+            color: white;
+        }
+
+        #mainBtn:hover {
+            background: #ff2e70;
+        }
+
+        #roastBtn {
+            background: #333;
+            color: white;
+            font-size: 12px;
+            padding: 8px 12px;
+        }
+
+        #roastBtn:hover {
+            background: black;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: gray;
+        }
+
+        #finalMessage {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #ff4e88;
+            display: none;
+            font-weight: bold;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4e88;
+            animation: floatUp 2s ease-out forwards;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>100 Reasons I Like You, Sharon 💖</h1>
+    <div id="counter">Total Reasons So Far: 0</div>
+    <div id="reason">Click the button 👇</div>
+    <button id="mainBtn">Give Me A Reason</button>
+    <br>
+    <button id="roastBtn">Roast Mode</button>
+
+    <div id="finalMessage">Sharon, you’re my favorite everything ❤️</div>
+
+    <div class="footer">
+        Created with ❤️ by David
+    </div>
+</div>
+
+<script>
+    // ----- 100 REASONS (Sharon's name appears in several but not all) -----
+    const reasons = [
+        "Your laugh fixes my mood instantly.",
+        "You're my favorite notification, Sharon.",
+        "You make normal days feel special.",
+        "Sharon, you overthink but still handle everything.",
+        "You make life less boring.",
+        "Because life feels better with you in it, Sharon.",
+        "You remember small details that most people miss.",
+        "Sharon, you care deeply, even when you pretend you don’t.",
+        "You make me want to be better without even trying.",
+        "You look good without even putting in effort, Sharon.",
+        "You make silence feel comfortable.",
+        "Sharon, you turn simple conversations into something memorable.",
+        "You act like you're always right… and somehow you usually are.",
+        "You say you're not dramatic, but the evidence says otherwise, Sharon.",
+        "You pretend you don’t like attention but secretly love it.",
+        "Sharon, you have that look that means I’m already in trouble.",
+        "Your smile could light up a whole room.",
+        "You’re genuinely kind, Sharon, even when no one is watching.",
+        "You have the best taste in music (even if we argue about it).",
+        "Sharon, you’re smarter than you give yourself credit for.",
+        "You make even a boring errand feel like an adventure.",
+        "You're not afraid to be yourself around me, Sharon.",
+        "You have a way of making people feel heard.",
+        "Your sarcasm, Sharon, is world-class.",
+        "You're the first person I want to tell good news to.",
+        "Sharon, you're also the first person I want to complain to.",
+        "You listen without always trying to fix things.",
+        "Sharon, you give the best hugs.",
+        "You're beautiful when you wake up, even when you disagree.",
+        "You get excited about little things, Sharon, and it's adorable.",
+        "You have a cute 'thinking' face.",
+        "Sharon, you're stronger than you think.",
+        "You make me feel understood.",
+        "You're curious about the world, Sharon.",
+        "You're not afraid to ask questions.",
+        "Sharon, you laugh at my dumb jokes.",
+        "You have a laugh that makes others laugh too.",
+        "You're a great storyteller, Sharon.",
+        "You remember things I said ages ago.",
+        "Sharon, you're loyal to the people you love.",
+        "You're honest, even when it's hard.",
+        "Sharon, you have a cute nose.",
+        "The way your eyes crinkle when you smile.",
+        "You're a good secret keeper, Sharon.",
+        "You're adventurous when it comes to food.",
+        "Sharon, you're passionate about things you care about.",
+        "You're not afraid to be vulnerable.",
+        "You have a great sense of style, Sharon.",
+        "You're comfortable in your own skin (mostly).",
+        "Sharon, you're patient with me when I'm being annoying.",
+        "You're the person I can text at 3 AM.",
+        "Sharon, you make ordinary moments magical.",
+        "You have a beautiful heart.",
+        "You're a little bit weird, Sharon, and so am I.",
+        "You're not fake, ever.",
+        "Sharon, you're supportive of my dreams.",
+        "You challenge me to think differently.",
+        "Sharon, you're fun to tease because your reactions are priceless.",
+        "You're a good dancer when you think no one's watching.",
+        "Sharon, you're resilient.",
+        "You're a safe space for me.",
+        "Sharon, you're my favorite person to get coffee with.",
+        "You're cute when you're sleepy.",
+        "Sharon, you have a kind soul.",
+        "You're independent and strong.",
+        "Sharon, you're also soft and need care, and you let me care for you.",
+        "You're my home.",
+        "Sharon, you're the highlight of my week.",
+        "You make me excited for the future.",
+        "Sharon, you're not perfect, but you're perfect for me.",
+        "You're always trying to grow.",
+        "Sharon, you're a good friend to others.",
+        "You're protective of those you love.",
+        "Sharon, you're thoughtful.",
+        "You're generous.",
+        "Sharon, you're creative without realizing it.",
+        "You see the best in people, sometimes too much.",
+        "Sharon, you're a good cook (or at least you try hard).",
+        "You're willing to try new things for me.",
+        "Sharon, you're my favorite hello and hardest goodbye.",
+        "You make my heart flutter.",
+        "Sharon, you're the last person I want to talk to before I sleep.",
+        "You're my comfort zone.",
+        "Sharon, you're my adventure buddy.",
+        "You're a dork and I love it.",
+        "Sharon, you're beautiful when you're concentrating.",
+        "You're beautiful when you're angry (cutely).",
+        "Sharon, you're beautiful when you cry, and I want to hug you.",
+        "You're real.",
+        "Sharon, you're not afraid to be silly.",
+        "You're confident in your own way.",
+        "Sharon, you're humble.",
+        "You're curious about me.",
+        "Sharon, you make me feel seen.",
+        "You're a wonderful human being.",
+        "Sharon, you're the reason I believe in love.",
+        "You're my favorite distraction.",
+        "Sharon, you're the piece I didn't know was missing.",
+        "You're worth every single reason on this list.",
+        "Sharon, just you. That's reason enough.",
+        "You make the world a better place just by being in it, Sharon.",
+        "You're my favorite person to do nothing with.",
+        "Because you're you, Sharon, and that's the best reason of all."
+    ];
+
+    // Two roasts (one with Sharon, one without)
+    const roasts = [
+        "You take 20 minutes to reply, but it feels like only 2 minutes passed.",
+        "Sharon, you say 'one minute' and it never means one minute."
+    ];
+
+    // ----- STATE MANAGEMENT -----
+    let remainingReasons = [...reasons];  // copy for cycling without repeats
+    let count = 0;
+    let lastRoastIndex = -1;
+
+    const reasonEl = document.getElementById("reason");
+    const counterEl = document.getElementById("counter");
+    const finalMessageEl = document.getElementById("finalMessage");
+
+    // ----- FLOATING HEARTS -----
+    function createHearts(number) {
+        for (let i = 0; i < number; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.animationDuration = 1.5 + Math.random() * 1.5 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    }
+
+    // ----- MAIN BUTTON (100 reasons without repeat) -----
+    document.getElementById("mainBtn").addEventListener("click", function() {
+        if (remainingReasons.length === 0) {
+            // Reset the pool for a new cycle
+            remainingReasons = [...reasons];
+            // Optional: a little visual cue (but we immediately show a reason)
+        }
+
+        const randomIndex = Math.floor(Math.random() * remainingReasons.length);
+        const selectedReason = remainingReasons.splice(randomIndex, 1)[0];
+
+        count++;
+        counterEl.innerText = "Total Reasons So Far: " + count;
+        reasonEl.innerText = "Reason #" + count + ": " + selectedReason;
+
+        if (count === 10) {
+            finalMessageEl.style.display = "block";
+            createHearts(15);
+        }
+    });
+
+    // ----- ROAST BUTTON (alternates between the two) -----
+    document.getElementById("roastBtn").addEventListener("click", function() {
+        let roastIndex;
+        if (lastRoastIndex === -1) {
+            roastIndex = Math.floor(Math.random() * roasts.length);
+        } else {
+            roastIndex = lastRoastIndex === 0 ? 1 : 0;
+        }
+        lastRoastIndex = roastIndex;
+        reasonEl.innerText = roasts[roastIndex];
+    });
+</script>
+
+</body>
+</html>
